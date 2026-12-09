@@ -11,13 +11,3 @@ for (const button of document.querySelectorAll('[data-go]')) {
     button.blur();
   });
 }
-for (const medium of document.querySelectorAll('audio,video')) {
-  medium.addEventListener('play', () => {
-    for (const other of document.querySelectorAll('audio,video')) if (other !== medium) other.pause();
-  });
-}
-for (const event of ['slidechange','modechange']) {
-  window.shower.addEventListener(event, () => {
-    for (const medium of document.querySelectorAll('audio,video')) medium.pause();
-  });
-}
